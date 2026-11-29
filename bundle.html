@@ -16,10 +16,8 @@
   .brand-header { text-align: center; margin-bottom: 30px; padding-bottom: 24px; border-bottom: 1px solid #1a1a1a; }
   .brand-name { font-size: 20px; font-weight: 600; letter-spacing: 3px; }
   .brand-series { font-size: 11px; letter-spacing: 4px; color: #666; margin-top: 6px; text-transform: uppercase; }
-
   .page-title { font-size: 20px; font-weight: 500; margin-bottom: 10px; text-align: center; letter-spacing: 1px; }
   .page-sub { font-size: 13px; color: #999; margin-bottom: 30px; text-align: center; }
-
   .item-card { border: 1px solid #1a1a1a; border-radius: 2px; margin-bottom: 22px; overflow: hidden; }
   .item-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; background: #1a1a1a; color: #fff; }
   .item-head .t { font-size: 14px; letter-spacing: 2px; }
@@ -30,6 +28,7 @@
   .line .v { font-weight: 500; text-align: right; }
   .sub-title { font-size: 13px; font-weight: 600; letter-spacing: 1px; margin: 16px 0 6px; color: #333; }
   .detail { font-size: 13px; color: #333; margin: 4px 0; }
+  .detail.quote { color: #666; }
   .color-swatch { display: inline-block; width: 13px; height: 13px; border-radius: 2px; margin-right: 7px; vertical-align: middle; border: 1px solid rgba(0,0,0,.08); }
   .color-line { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; gap: 10px; }
   .item-subtotal { display: flex; justify-content: space-between; padding: 14px 18px 4px; font-size: 14px; }
@@ -37,23 +36,25 @@
   .edit-link { padding: 0 18px 16px; }
   .edit-btn { width: 100%; padding: 12px; border: 1px solid #d9d9d9; background: #fff; border-radius: 2px; cursor: pointer; font-size: 13px; letter-spacing: 2px; color: #1a1a1a; }
   .edit-btn:hover { border-color: #1a1a1a; }
-
   .notice-box { border: 1px solid #f0f0f0; background: #fafafa; border-radius: 2px; padding: 14px 16px; margin-bottom: 20px; }
   .notice-box .detail { color: #666; }
-
   .final-total { margin: 24px 0 18px; padding: 26px 22px; background: #fafafa; border: 1px solid #1a1a1a; border-radius: 2px; text-align: center; }
   .final-total .ft { font-size: 11px; color: #666; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
   .final-total .fn { font-size: 30px; font-weight: 500; }
   .final-total .fh { font-size: 12px; color: #999; margin-top: 6px; }
-
   .main-actions { display: flex; gap: 12px; }
   .act-btn { flex: 1; padding: 16px; border-radius: 2px; cursor: pointer; font-size: 14px; letter-spacing: 2px; }
   .copy-all { background: #1a1a1a; color: #fff; border: 1px solid #1a1a1a; }
   .copy-all:hover { background: #000; }
   .restart { background: #fff; color: #1a1a1a; border: 1px solid #d9d9d9; }
   .restart:hover { border-color: #1a1a1a; }
-
   .policy-note { margin-top: 22px; padding-top: 14px; border-top: 1px solid #f0f0f0; font-size: 11px; color: #9a9a9a; line-height: 1.9; letter-spacing: .2px; }
+</style>
+<style>
+  /* === BB brand footer === */
+  .bb-brand-footer{text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;}
+  .bb-brand-footer .bb-slogan{font-size:10px;letter-spacing:4px;color:#666;text-transform:uppercase;}
+  .bb-brand-footer .bb-sub{font-size:8px;letter-spacing:2px;color:#bbb;margin-top:6px;text-transform:uppercase;}
 </style>
 </head>
 <body>
@@ -64,75 +65,78 @@
     </div>
 
     <div class="page-title">バンドルプラン一覧</div>
-    <div class="page-sub" id="pageSub">各1点を確認し、確定後にプラン全体をコピーして当チームにお送りください</div>
+    <div class="page-sub" id="pageSub">各アイテムを確認し、プラン全体をコピーして当チームにお送りください</div>
 
     <div id="itemsWrap"></div>
 
     <div class="notice-box" id="noticeBox"></div>
 
     <div class="final-total">
-      <div class="ft">バンドル合計 · 自動計算</div>
+      <div class="ft">セット合計 · 自動計算合計</div>
       <div class="fn" id="grandTotal">--</div>
-      <div class="fh">刺繍、希少革の追加、その他別途見積もりの項目はこの合計に含まれません</div>
+      <div class="fh">刺繍や希少革の追加など別途見積もりは含まれません</div>
     </div>
 
     <div class="main-actions">
-      <button class="act-btn restart" id="restartBtn" type="button">選択し直す</button>
-      <button class="act-btn copy-all" id="copyAllBtn" type="button">プラン全体をコピー</button>
+      <button class="act-btn restart" id="restartBtn" type="button">最初から</button>
+      <button class="act-btn copy-all" id="copyAllBtn" type="button">プランをすべてコピー</button>
     </div>
 
     <div class="policy-note">基本価格には国際送料と通常の輸入関税・税が含まれており、通常の範囲では納品時に追加費用はかかりません。製作中に関税政策が大きく変わった場合は、確認のためご連絡します。オーダー製作は約1か月、その後7〜14営業日で国際配送します。オーダー品は品質上の問題以外の返品・交換はできません。品質問題が確認された場合は、当社が返送費用を負担するか、作り直しいたします。</div>
+<div class="bb-brand-footer">
+      <div class="bb-slogan">CRAFT IS HUMAN</div>
+      <div class="bb-sub">BUFFALO BOXING</div>
+    </div>
+
   </div>
 
   <script>
     /* ===== 公共常量 ===== */
     const COLOR_NAME = {
       '#FFFFFF':'Pure White','#F5F0EB':'Milkshake White','#9D5F3B':'Golden Brown','#746148':'Elephant Gray','#1E2E44':'Midnight Blue',
-      '#000000':'Black','#80412D':'Caramel Brown','#3FBF72':'Comic Green','#B3A59A':'Trench Gray','#F27D3B':'Orange','#F27D3C':'Orange',
+      '#000000':'Black','#80412D':'Caramel Brown','#3FBF72':'Comic Green','#B3A59A':'Trench Gray','#F27D3C':'Orange',
       '#F2C12E':'Sun Yellow','#F9E77F':'Chick Yellow','#404234':'Olive Green','#BDE0F2':'Breeze Blue','#A0E7E5':'Tiffany Blue',
       '#0D32C4':'Klein Blue','#91A3B1':'Linen Blue','#C0A086':'Marala Brown','#8C8969':'Sage Green','#808080':'Nimbus Gray',
       '#BE3033':'Bright Red','#EEB9C9':'Sakura Pink','#DF6981':'Rose Pink','#E4A3BB':'Petal Pink','#6A2A30':'Wine Red',
       '#FFD700':'Lemon Yellow','#C6AEA6':'Apricot','#294162':'Deep Blue','#C0C0C0':'Seagull Gray','#402D2D':'Deep Coffee',
       '#452E22':'Wild Buffalo Leather'
     };
-    const GLOVE_AREA = {1:'Hand Front',2:'Wrist Front',3:'Palm Main Body',4:'Upper Outer Thumb',5:'Lower Outer Thumb',6:'Inner Thumb',7:'Palm Side Strip',8:'Piping'};
+    const GLOVE_AREA = {1:'手のひら前面',2:'手首前面',3:'手のひらのメイン部分',4:'親指外側の上部',5:'親指外側の下部',6:'親指内側',7:'手のひら側の帯',8:'パイピング'};
     const HEAD_ZONE = {
-      split: {1:'Left Side',2:'Right Side',3:'Left Ear Strip',4:'Left Ear',5:'Right Ear Strip',6:'Right Ear',7:'Piping'},
-      triple: {1:'Middle',2:'Both Sides',3:'Ear Strips',4:'Ears',5:'Piping'}
+      split: {1:'左側',2:'右側',3:'左耳ストリップ',4:'左耳',5:'右耳ストリップ',6:'右耳',7:'パイピング'},
+      triple: {1:'中央',2:'左右両側',3:'耳ストリップ',4:'耳',5:'パイピング'}
     };
-    const GLOVE_POS = {wristLeftLeft:'Left inner wrist · Left',wristLeftRight:'Left inner wrist · Right',wristRightLeft:'Right inner wrist · Left',wristRightRight:'Right inner wrist · Right'};
-    const HEAD_SMALL_POS = {leftEar:'Left Ear',rightEar:'Right Ear',foreLeft:'Left Forehead',foreRight:'Right Forehead',other:'Other Areas'};
-    const GROIN_ZONE = {1:'Left',2:'Right',3:'Left Piping',4:'Right Piping',5:'Lace Left',6:'Lace Right'};
-    const TYPE_LABEL = {glove:'Boxing Gloves', head:'Head Guard', groin:'Groin Guard'};
+    const GLOVE_POS = {wristLeftLeft:'左内側手首 · 左',wristLeftRight:'左内側手首 · 右',wristRightLeft:'右内側手首 · 左',wristRightRight:'右内側手首 · 右'};
+    const HEAD_SMALL_POS = {leftEar:'左耳',rightEar:'右耳',foreLeft:'左額',foreRight:'右額',other:'その他の部位'};
+    const GROIN_ZONE = {1:'左',2:'右',3:'左パイピング',4:'右パイピング',5:'レース左',6:'レース右'};
+    const TYPE_LABEL = {glove:'ボクシンググローブ', head:'ヘッドガード', groin:'グロインガード'};
     const TYPE_RESULT = {glove:'g5.result.html', head:'h6.head-result.html', groin:'c5.groin-result.html'};
 
-    const printText = v => ({gold:'Gold Foil',silver:'Silver Foil',original:'OriginalHot Stamping'}[v] || v);
-    const engFontText = v => v === 'cursive' ? 'Cursive' : 'Regular';
-    const chFontText = v => v === 'song' ? 'Serif' : 'Handwriting';
-    const mixedFontText = v => v === 'cursive' ? 'Cursive/Handwriting' : 'Regular / Serif';
-    const stitchText = v => v === 'inner' ? 'Inner Stitch' : 'Outer Stitch';
+    const printText = v => ({gold:'金箔',silver:'銀箔',original:'オリジナル箔押し'}[v] || v);
+    const engFontText = v => v === 'cursive' ? '筆記体' : '標準';
+    const chFontText = v => v === 'song' ? 'セリフ' : '手書き';
+    const mixedFontText = v => v === 'cursive' ? '筆記体／手書き' : '標準／セリフ';
+    const stitchText = v => v === 'inner' ? '内縫い' : '外縫い';
     const cname = hex => COLOR_NAME[hex] || hex;
     const swatch = hex => `<span class="color-swatch" style="background:${hex};"></span>`;
+    const WILD_COLOR = '#452E22';
     function bbMoney(usd){ return '¥' + (usd * 160).toLocaleString('en-US'); }
 
-    /* ===== 读取套装与各件Data ===== */
+    /* ===== 读取套装与各件数据 ===== */
     let suit;
     try { suit = JSON.parse(localStorage.getItem('bb_suit')); } catch (e) { suit = null; }
     if (!suit || !Array.isArray(suit.items) || !suit.items.length) {
-      alert('バンドルのデータが見つかりません。先に製品を選択してください。');
+      alert('バンドルのデータが見つかりません。先に商品を選択してください。');
       window.location.href = 'index.html';
     }
-    function readItem(i){
+    function readItem(i) {
       const pfx = 'bb_' + i + '_';
       const get = k => localStorage.getItem(pfx + k);
       const parse = (k,d) => { try { return JSON.parse(get(k)) || d; } catch (e) { return d; } };
       return {
         type: suit.items[i].type,
-        size: get('size'),
-        height: get('height'),
-        weight: get('weight'),
-        waist: get('waist'),
-        leather: get('leatherType') || 'Not Selected',
+        size: get('size'), height: get('height'), weight: get('weight'), waist: get('waist'),
+        leather: get('leatherType') || '未選択',
         mode: get('mode') || 'triple',
         basePrice: parseInt(get('basePrice'),10) || 0,
         colorExtra: parseInt(get('colorExtra'),10) || 0,
@@ -141,330 +145,344 @@
         opt: parse('customOptions', {})
       };
     }
-    /* ===== HTML Auxiliary ===== */
-    const line = (k,v) => `<div class="line"><span class="k">${k}</span><span class="v">${v}</span></div>`;
-    const subTitle = t => `<div class="sub-title">${t}</div>`;
-    const colorLine = (k,v) => `<div class="color-line"><span>${k}</span><span>${v}</span></div>`;
-    const detail = s => `<div class="detail">${s}</div>`;
 
-    /* ===== Boxing Gloves渲染 ===== */
-    function gloveLogo(o){
-      const lt = o.logoType || 'original';
-      if (lt === 'text') {
-        const tc = o.textContent || 'brand';
-        if (tc === 'custom') {
-          let s = `Text Logo (Wrist Front) · Custom Text「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`;
-          if (/[一-龥]/.test(o.textLogoCustom || '')) s += ' (Chinese character metal mold, +¥800)';
-          return s;
-        }
-        return `Text Logo (Wrist Front) · Brand Text · ${printText(o.textPrint)}`;
-      }
-      if (lt === 'colored') return `Colored Logo · ${cname(o.coloredLogo)} · ${stitchText(o.logoStitch)}`;
-      if (lt === 'none') return 'No Logo';
-      if (lt === 'embroidery') return 'Embroidery Logo · separate quote, contact our team';
-      return `Original Logo · ${stitchText(o.logoStitch)}`;
-    }
-    function buildGlove(d){
-      const o = d.opt;
-      const html = [];
-      const text = [];
-      const notices = [];
+    /* ===== 块模型（屏幕与复制同源） ===== */
+    const kv = (k,v) => ({ b:'kv', k, v });
+    const sub = t => ({ b:'sub', t });
+    const color = (no,name,hex) => ({ b:'color', no, name, hex });
+    const detail = (t,fee,quote) => ({ b:'detail', t, fee:fee||0, quote:!!quote });
 
-      html.push(line('Glove Size', d.size ? d.size + ' oz' : 'Not Selected'));
-      html.push(line('Leather Type', d.leather));
-      text.push('Glove Size：' + (d.size ? d.size + ' oz' : 'Not Selected'));
-      text.push('Leather Type：' + d.leather);
-
-      html.push(subTitle('Area Colors'));
-      text.push('Area Colors：');
-      for (let i = 1; i <= 8; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine('No.' + i + ' · ' + GLOVE_AREA[i], swatch(hex) + cname(hex))); text.push(`  No.${i} ${GLOVE_AREA[i]}: ${cname(hex)}`); }
-        else html.push(colorLine('No.' + i + ' · ' + GLOVE_AREA[i], '<span style="color:#ccc;">Not Selected</span>'));
-      }
-
-      html.push(subTitle('Logo Configuration'));
-      html.push(detail(gloveLogo(o)));
-      text.push('Logo Configuration：');
-      text.push('  ' + gloveLogo(o));
-
-      html.push(subTitle('Inner Wrist Lettering'));
-      text.push('Inner Wrist Lettering：');
-      ['left','right'].forEach(side => {
-        const lab = side === 'left' ? 'Left Hand' : 'Right Hand';
-        let s;
-        if (o[side + 'Eng']) s = `${lab}: English/numbers「${o[side+'Eng']}」· ${engFontText(o[side+'EngFont'])} · ${printText(o[side+'Print'])}`;
-        else if (o[side + 'Ch']) s = `${lab}: Chinese Characters「${o[side+'Ch']}」· ${chFontText(o[side+'ChFont'])} · ${printText(o[side+'Print'])} (Metal Mold, +¥800)`;
-        else s = `${lab}: Not Customized`;
-        html.push(detail(s)); text.push('  ' + s);
-      });
-
-      html.push(subTitle('Small Patterns'));
-      text.push('Small Patterns：');
-      const sp = Array.isArray(o.smallPatterns) ? o.smallPatterns : [];
-      if (sp.length) {
-        sp.forEach((it, idx) => {
-          let s;
-          if (it.craft === 'embroidery') {
-            s = `Small Patterns ${idx+1}: Embroidery (${GLOVE_POS[it.pos]||it.pos}, +¥2,400–7,200, contact our team, not included in the automatic total)`;
-            notices.push('Boxing Gloves Small Patterns ' + (idx+1) + ' Embroidery: ' + (GLOVE_POS[it.pos]||it.pos) + ', +¥2,400–7,200 quoted by pattern');
+    function renderBlocks(blocks) {
+      const html=[], text=[], feeSumArr=[0];
+      blocks.forEach(x => {
+        if (x.b === 'kv') {
+          html.push(`<div class="line"><span class="k">${x.k}</span><span class="v">${x.v}</span></div>`);
+          text.push(x.k + '：' + x.v);
+        } else if (x.b === 'sub') {
+          html.push(`<div class="sub-title">${x.t}</div>`);
+          text.push(x.t);
+        } else if (x.b === 'color') {
+          if (x.hex) {
+            html.push(`<div class="color-line"><span>No.${x.no} · ${x.name}</span><span>${swatch(x.hex)}${cname(x.hex)}</span></div>`);
+            text.push(`  No.${x.no} ${x.name}: ${cname(x.hex)}`);
           } else {
-            s = `Small Patterns ${idx+1}: Hot Stamping (${GLOVE_POS[it.pos]||it.pos}, ${printText(it.print)}, +¥800)`;
+            html.push(`<div class="color-line"><span>No.${x.no} · ${x.name}</span><span style="color:#ccc;">未選択</span></div>`);
           }
-          html.push(detail(s)); text.push('  ' + s);
-        });
-      } else { html.push(detail('Small Patterns: Not Added')); text.push('  Not Added'); }
-
-      const handS = o.handEmbroidery === 'yes'
-        ? 'Hand Back Embroidery added (+¥2,400–7,200, provide the pattern and contact our team, not included in the automatic total)'
-        : 'Not Added';
-      html.push(subTitle('Hand Back Embroidery'));
-      html.push(detail(handS));
-      text.push('Hand Back Embroidery: ' + handS);
-      if (o.handEmbroidery === 'yes') notices.push('Boxing Gloves Hand Back Embroidery: +¥2,400–7,200 quoted by pattern');
-
-      if ((o.logoType === 'embroidery')) notices.push('Boxing Gloves Embroidery Logo: separate quote based on pattern complexity');
-      if (/Shark|Crocodile|Ostrich|Lizard/.test(d.leather)) notices.push('Boxing Gloves exotic leather「' + d.leather + '」: final leather and price are subject to our team confirmation.');
-
-      html.push(line('Base Price', bbMoney(d.basePrice)));
-      html.push(line('Color Extra Fee', bbMoney(d.colorExtra)));
-      html.push(line('Customization Extra Fee', bbMoney(d.customExtra)));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('Fees: Base ' + bbMoney(d.basePrice) + ' + Color ' + bbMoney(d.colorExtra) + ' + Customization ' + bbMoney(d.customExtra));
-      text.push('Piece subtotal (excluding separate embroidery quote): ' + bbMoney(total));
-      return { html: html.join(''), text: text.join('\n'), total, notices };
-    }
-    /* ===== Head Guard渲染 ===== */
-    function headLogo(o){
-      const lt = o.logoType;
-      if (lt === 'text') {
-        const tc = o.textContent || 'brand';
-        if (tc === 'custom') {
-          let s = `Text Logo (middle of forehead) · Custom Text「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`;
-          if (/[一-龥]/.test(o.textLogoCustom || '')) s += ' (Chinese character metal mold, +¥800)';
-          return s;
+        } else {
+          const tail = x.fee ? `（+${bbMoney(x.fee)}）` : '';
+          html.push(`<div class="detail${x.quote?' quote':''}">${x.t}${tail}</div>`);
+          text.push('  ' + x.t + tail);
+          if (x.fee) feeSumArr[0] += x.fee;
         }
-        return `Text Logo (middle of forehead) · Brand Text · ${printText(o.textPrint)}`;
-      }
-      if (lt === 'colored') return `Colored Logo · ${cname(o.coloredLogo)}`;
-      if (lt === 'none') return 'No Logo';
-      if (lt === 'embroidery') return 'Embroidery Logo · separate quote, contact our team';
-      return 'Original Logo · Outer Stitch';
-    }
-    function headSmallPatterns(o){
-      const norm = it => ({ pos: it.pos || 'leftEar', note: it.note || '', craft: it.craft || 'hot', print: it.print || 'gold' });
-      if (Array.isArray(o.smallPatterns)) return o.smallPatterns.map(norm);
-      if (o.smallPattern === 'yes') return [norm({ pos: o.smallPos, note: o.smallNote })];
-      return [];
-    }
-    function buildHead(d){
-      const o = d.opt;
-      const html = [];
-      const text = [];
-      const notices = [];
-      const layerCount = d.mode === 'split' ? 7 : 5;
-
-      html.push(line('Head Circumference', d.size ? d.size + ' cm' : 'Not Selected'));
-      html.push(line('Leather Type', d.leather));
-      html.push(line('Color Split Mode', d.mode === 'split' ? 'Two-Tone (Left-Right Split)' : 'Three-Tone (Middle & Both Sides)'));
-      text.push('Head Circumference：' + (d.size ? d.size + ' cm' : 'Not Selected'));
-      text.push('Leather Type：' + d.leather);
-      text.push('Color Split Mode：' + (d.mode === 'split' ? 'Two-Tone (Left-Right Split)' : 'Three-Tone (Middle & Both Sides)'));
-
-      html.push(subTitle('Area Colors'));
-      text.push('Area Colors：');
-      for (let i = 1; i <= layerCount; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine('No.' + i + ' · ' + HEAD_ZONE[d.mode][i], swatch(hex) + cname(hex))); text.push(`  No.${i} ${HEAD_ZONE[d.mode][i]}: ${cname(hex)}`); }
-        else html.push(colorLine('No.' + i + ' · ' + HEAD_ZONE[d.mode][i], '<span style="color:#ccc;">Not Selected</span>'));
-      }
-
-      html.push(subTitle('Logo & Hot Stamping'));
-      html.push(detail(headLogo(o)));
-      text.push('Logo & Hot Stamping：');
-      text.push('  ' + headLogo(o));
-      ['left','right'].forEach(side => {
-        const lab = side === 'left' ? 'Left Ear' : 'Right Ear';
-        let s;
-        if (o[side + 'Eng']) s = `${lab}: English/numbers「${o[side+'Eng']}」· ${engFontText(o[side+'EngFont'])} · ${printText(o[side+'Print'])}`;
-        else if (o[side + 'Ch']) s = `${lab}: Chinese Characters「${o[side+'Ch']}」· ${chFontText(o[side+'ChFont'])} · ${printText(o[side+'Print'])} (Metal Mold, +¥800)`;
-        else s = `${lab}: No Hot Stamping`;
-        html.push(detail(s)); text.push('  ' + s);
       });
-
-      html.push(subTitle('Other Customization'));
-      text.push('Other Customization：');
-      const repS = o.logoReplace === 'yes' ? 'Selected (+¥1,600)' : 'Not Selected';
-      html.push(detail('Logo Replacement: ' + repS));
-      text.push('  Logo Replacement: ' + repS);
-      const sp = headSmallPatterns(o);
-      if (sp.length) {
-        sp.forEach((it, idx) => {
-          let s;
-          if (it.craft === 'embroidery') {
-            s = `Small Patterns ${idx+1}: Embroidery (${HEAD_SMALL_POS[it.pos]||it.pos}, +¥2,400–7,200, contact our team, not included in the automatic total)`;
-            notices.push('Head Guard Small Patterns ' + (idx+1) + ' Embroidery: ' + (HEAD_SMALL_POS[it.pos]||it.pos) + ', +¥2,400–7,200 quoted by pattern');
-          } else {
-            s = `Small Patterns ${idx+1}: Hot Stamping (${HEAD_SMALL_POS[it.pos]||it.pos}, ${printText(it.print)}, +¥800)`;
-          }
-          if (it.pos === 'other' && it.note) s += ', Notes「' + it.note + '」';
-          html.push(detail(s)); text.push('  ' + s);
-        });
-      } else { html.push(detail('Small Patterns: Not Added')); text.push('  Small Patterns: Not Added'); }
-
-      html.push(line('Base Price', bbMoney(d.basePrice)));
-      html.push(line('Color Extra Fee', bbMoney(d.colorExtra)));
-      html.push(line('Customization Extra Fee', bbMoney(d.customExtra)));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('Fees: Base ' + bbMoney(d.basePrice) + ' + Color ' + bbMoney(d.colorExtra) + ' + Customization ' + bbMoney(d.customExtra));
-      text.push('Piece subtotal (excluding separate embroidery quote): ' + bbMoney(total));
-
-      if (o.logoType === 'embroidery') notices.push('Head Guard Embroidery Logo: separate quote based on pattern complexity');
-      if (/Shark|Crocodile|Ostrich|Lizard/.test(d.leather)) notices.push('Head Guard exotic leather「' + d.leather + '」: final leather and price are subject to our team confirmation.');
-      return { html: html.join(''), text: text.join('\n'), total, notices };
+      return { html:html.join(''), text:text.join('\n'), feeSum:feeSumArr[0] };
     }
 
-    /* ===== Groin Guard渲染 ===== */
-    function buildGroin(d){
-      const html = [];
-      const text = [];
-      const notices = [];
-
-      html.push(line('Height', d.height ? d.height + ' cm' : 'Not Selected'));
-      html.push(line('Weight', d.weight ? d.weight + ' kg' : 'Not Selected'));
-      html.push(line('Waist', d.waist ? d.waist + ' cm' : 'Not Selected'));
-      html.push(line('Leather Type', d.leather));
-      text.push('Height：' + (d.height ? d.height + ' cm' : 'Not Selected'));
-      text.push('Weight：' + (d.weight ? d.weight + ' kg' : 'Not Selected'));
-      text.push('Waist：' + (d.waist ? d.waist + ' cm' : 'Not Selected'));
-      text.push('Leather Type：' + d.leather);
-
-      html.push(subTitle('Area Colors'));
-      text.push('Area Colors：');
-      for (let i = 1; i <= 6; i++) {
-        const hex = d.areaColors[i];
-        if (hex) { html.push(colorLine('No.' + i + ' · ' + GROIN_ZONE[i], swatch(hex) + cname(hex))); text.push(`  No.${i} ${GROIN_ZONE[i]}: ${cname(hex)}`); }
-        else html.push(colorLine('No.' + i + ' · ' + GROIN_ZONE[i], '<span style="color:#ccc;">Not Selected</span>'));
+    /* ===== 拳套 Logo 行（兼容新按手 + 旧扁平） ===== */
+    function defaultGloveLogo() {
+      return { logoType:'original', textContent:'brand', textLogoCustom:'', textLogoFont:'normal',
+        textPrint:'gold', coloredLogo:'#FFFFFF', logoStitch:'outer', logoReplace:'no', logoPattern:'1' };
+    }
+    const gPatternNo = v => v === '2' ? '2' : '1';
+    const gPatternLabel = v => '自社パターン' + gPatternNo(v);
+    function oneGloveLogo(c, head) {
+      const rows=[];
+      if (head) rows.push({ b:'detail', t:head, head:true });
+      if (c.logoType === 'text') {
+        if ((c.textContent||'brand') === 'custom')
+          rows.push(detail(`文字ロゴ（手首前面）· カスタム文字「${c.textLogoCustom}」· ${mixedFontText(c.textLogoFont)} · ${printText(c.textPrint)}`,
+            /[一-龥]/.test(c.textLogoCustom||'') ? 5 : 0));
+        else rows.push(detail(`文字ロゴ（手首前面）· ブランド文字 · ${printText(c.textPrint)}`));
+      } else if (c.logoType === 'colored') {
+        rows.push(detail(`カラーロゴ · ${cname(c.coloredLogo)} · ${stitchText(c.logoStitch)}`,
+          gloveUsedHex.has(c.coloredLogo) ? 0 : 10));
+      } else if (c.logoType === 'none') {
+        rows.push(detail('ロゴなし'));
+      } else if (c.logoType === 'embroidery') {
+        rows.push(detail('刺繍ロゴ · 当チームにデザインを確認、別途見積もり、自動計算に含まれません',0,true));
+      } else {
+        rows.push(detail(`オリジナルロゴ · ${stitchText(c.logoStitch)}`));
       }
-
-      const o = d.opt || {};
-      html.push(subTitle('Logo & Patterns'));
-      text.push('Logo & Patterns：');
-      const GROIN_LOGO_LABEL = { original:'Original Logo (Outer Stitch)', colored:'Colored Logo (Outer Stitch)', none:'No Logo', embroidery:'Embroidery Logo' };
-      const lt = o.logoType || 'original';
-      let mainS = GROIN_LOGO_LABEL[lt] || lt;
-      if (lt === 'colored') mainS += ' · ' + cname(o.coloredLogo);
-      if (lt === 'embroidery') { mainS += ' (separate quote, not in the automatic total)'; notices.push('Groin Guard Embroidery Logo: separate quote based on pattern complexity'); }
-      html.push(detail('Logo Style: ' + mainS)); text.push('  Logo Style: ' + mainS);
-      if (lt === 'original' || lt === 'colored') {
-        const repS = o.logoReplace === 'yes' ? 'Replace with Own Pattern (+¥1,600)' : 'Keep Brand Logo';
-        html.push(detail('Pattern Source: ' + repS)); text.push('  Pattern Source: ' + repS);
+      if (c.logoType === 'original' || c.logoType === 'colored') {
+        if (c.logoReplace === 'yes') rows.push(detail(`パターンの元 · 自社パターン${gPatternNo(c.logoPattern)}に差し替え（線画画像が必要）`));
+        else rows.push(detail('パターンの元 · ブランドロゴのまま'));
       }
-      const gp = o.groinPatterns || {};
-      [['frontLeft','Front Left'],['frontRight','Front Right']].forEach(([key,nm]) => {
-        const it = gp[key];
-        let s;
-        if (!it || !it.craft || it.craft === 'none') s = nm + ': Not Added';
-        else if (it.craft === 'hot') s = nm + ': Hot Stamping (' + printText(it.print) + ', +¥800)';
-        else { s = nm + ': Embroidery (+¥2,400–7,200, contact our team, not in the automatic total)'; notices.push('Groin Guard ' + nm + ' Embroidery: quoted by pattern'); }
-        html.push(detail(s)); text.push('  ' + s);
+      return rows;
+    }
+    let gloveUsedHex = new Set();
+    function gloveReplaceNames(o, l, r) {
+      const names=new Set();
+      const hands=o.logoMode==='same'||!o.logoMode?[l]:[l,r];
+      hands.forEach(c=>{
+        if((c.logoType==='original'||c.logoType==='colored')&&c.logoReplace==='yes')
+          names.add(gPatternNo(c.logoPattern));
       });
+      return names;
+    }
+    function gloveLogoBlocks(o) {
+      let mode = o.logoMode, l, r;
+      if (mode) {
+        l = Object.assign(defaultGloveLogo(), o.logoL||{});
+        r = Object.assign(defaultGloveLogo(), o.logoR||{});
+        [l,r].forEach(c=>{ c.logoPattern=gPatternNo(c.logoPattern); });
+      }
+      else if (o.logoType) {
+        mode='same';
+        l = Object.assign(defaultGloveLogo(), {
+          logoType:o.logoType,textContent:o.textContent,textLogoCustom:o.textLogoCustom,
+          textLogoFont:o.textLogoFont,textPrint:o.textPrint,coloredLogo:o.coloredLogo,
+          logoStitch:o.logoStitch,logoReplace:o.logoReplace,logoPattern:gPatternNo(o.logoPattern)});
+        r = Object.assign(defaultGloveLogo(), l);
+      } else { mode='same'; l=defaultGloveLogo(); r=defaultGloveLogo(); }
+      const rows = mode === 'same' ? oneGloveLogo(l,'両手（左右同じ）')
+        : oneGloveLogo(l,'左手').concat(oneGloveLogo(r,'右手'));
+      const names=gloveReplaceNames(o,l,r);
+      if(names.size) rows.push(detail(`自社パターン銅型費（異なるパターン${names.size}個：${[...names].map(gPatternLabel).join('、')}）`,names.size*10));
+      return rows;
+    }
 
-      html.push(line('Base Price', bbMoney(d.basePrice)));
-      html.push(line('Color Extra Fee', bbMoney(d.colorExtra)));
-      html.push(line('Customization Extra Fee', bbMoney(d.customExtra)));
-      const total = d.basePrice + d.colorExtra + d.customExtra;
-      text.push('Fees: Base ' + bbMoney(d.basePrice) + ' + Color ' + bbMoney(d.colorExtra) + ' + Customization ' + bbMoney(d.customExtra));
-      text.push('Piece subtotal (excluding separate embroidery quote): ' + bbMoney(total));
-      return { html: html.join(''), text: text.join('\n'), total, notices };
+    /* ===== 拳套配色额外费 ===== */
+    function gloveColorRows(d) {
+      const rows=[];
+      const a123=new Set(), a456=new Set();
+      const rareAnchor=d.areaColors[2];
+      const isRareZone=i => {
+        if (!/Shark Skin|Crocodile Skin|Ostrich Skin|Lizard Skin/.test(d.leather)) return false;
+        if (i===2) return true;
+        if (i===5||i===7) return !!(rareAnchor && d.areaColors[i]===rareAnchor);
+        return false;
+      };
+      for (let i=1;i<=8;i++){
+        const col=d.areaColors[i];
+        if(!col||isRareZone(i)||col===WILD_COLOR) continue;
+        if(i<=3)a123.add(col); else a456.add(col);
+      }
+      const new456=new Set();
+      a456.forEach(c=>{ if(!a123.has(c))new456.add(c); });
+      const isW=d.leather.indexOf('Wild Buffalo Leather')!==-1;
+      const f123=isW?3:2, f456=isW?2:1;
+      const o123=Math.max(0,a123.size-f123), o456=Math.max(0,new456.size-f456);
+      if(o123) rows.push(detail(`1-3エリアの超過色（無料枠${f123}、超過${o123}）`,o123*70));
+      if(o456) rows.push(detail(`4-8エリアの超過新色（無料枠${f456}、超過${o456}）`,o456*40));
+      return rows;
+    }
+
+    /* ===== 拳套块 ===== */
+    function gloveBlocks(d) {
+      gloveUsedHex=new Set(Object.values(d.areaColors).filter(Boolean));
+      const o=d.opt||{};
+      const blocks=[
+        kv('サイズ', d.size ? d.size+' oz':'未選択'),
+        kv('革の種類', d.leather),
+        sub('エリアカラー')
+      ];
+      for(let i=1;i<=8;i++) blocks.push(color(i,GLOVE_AREA[i],d.areaColors[i]));
+      gloveColorRows(d).forEach(r=>blocks.push(r));
+      blocks.push(sub('ロゴ設定'));
+      gloveLogoBlocks(o).forEach(r=>blocks.push(r));
+      blocks.push(sub('手首内側の文字入れ'));
+      ['left','right'].forEach(s=>{
+        const lab=s==='left'?'左手':'右手';
+        if(o[s+'Eng']) blocks.push(detail(`${lab}：英語／数字「${o[s+'Eng']}」· ${engFontText(o[s+'EngFont'])} · ${printText(o[s+'Print'])}`));
+        else if(o[s+'Ch']) blocks.push(detail(`${lab}：漢字「${o[s+'Ch']}」· ${chFontText(o[s+'ChFont'])} · ${printText(o[s+'Print'])}`,5));
+        else blocks.push(detail(`${lab}：カスタムなし`));
+      });
+      blocks.push(sub('小柄'));
+      const sp=Array.isArray(o.smallPatterns)?o.smallPatterns:[];
+      if(sp.length) sp.forEach((it,idx)=>{
+        if(it.craft==='embroidery') blocks.push(detail(`小柄${idx+1}：刺繍（${GLOVE_POS[it.pos]||it.pos}）· 当チームにデザインを確認、+¥2,400–7,200、自動計算に含まれません`,0,true));
+        else blocks.push(detail(`小柄${idx+1}：箔押し（${GLOVE_POS[it.pos]||it.pos}、${printText(it.print)}）`,5));
+      }); else blocks.push(detail('小柄未追加'));
+      blocks.push(sub('手の甲の刺繍'));
+      if(o.handEmbroidery==='yes') blocks.push(detail('手の甲の刺繍を追加 · 当チームにデザインを確認、+¥2,400–7,200、図柄を用意、自動計算に含まれません',0,true));
+      else blocks.push(detail('追加なし'));
+      blocks.push(kv('基本価格',bbMoney(d.basePrice)), kv('カラー追加料金',bbMoney(d.colorExtra)), kv('カスタム追加料金',bbMoney(d.customExtra)));
+      return blocks;
+    }
+
+    /* ===== 护头块 ===== */
+    function headBlocks(d) {
+      const o=d.opt||{}, layerCount=d.mode==='split'?7:5;
+      const blocks=[
+        kv('頭囲', d.size?d.size+' cm':'未選択'),
+        kv('革の種類', d.leather),
+        kv('配色モード', d.mode==='split'?'二色（左右）':'三色（中央・左右）'),
+        sub('エリアカラー')
+      ];
+      for(let i=1;i<=layerCount;i++) blocks.push(color(i,HEAD_ZONE[d.mode][i],d.areaColors[i]));
+      // head color extra
+      const big=d.mode==='split'?[1,2,7]:[1,2,5];
+      const bigC=new Set(), smallC=new Set();
+      const rareAnchor=d.areaColors[1];
+      const isRareZone=i=>{
+        if(!/Shark Skin|Crocodile Skin|Ostrich Skin|Lizard Skin/.test(d.leather)||d.mode!=='triple')return false;
+        if(i===1)return true;
+        if(i===3)return !!(rareAnchor&&d.areaColors[i]===rareAnchor);
+        return false;
+      };
+      for(let i=1;i<=layerCount;i++){
+        const c=d.areaColors[i];
+        if(!c||isRareZone(i)||c===WILD_COLOR)continue;
+        if(big.includes(i))bigC.add(c);else smallC.add(c);
+      }
+      const smallNew=new Set([...smallC].filter(c=>!bigC.has(c)));
+      const isW=d.leather.indexOf('Wild Buffalo Leather')!==-1;
+      const bf=isW?3:2, sf=isW?2:1;
+      const ob=Math.max(0,bigC.size-bf), os=Math.max(0,smallNew.size-sf);
+      if(ob)blocks.push(detail(`メインエリアの超過色（無料枠${bf}、超過${ob}）`,ob*40));
+      if(os)blocks.push(detail(`サブエリアの超過新色（無料枠${sf}、超過${os}）`,os*40));
+
+      blocks.push(sub('ロゴと箔押し'));
+      if(o.logoType==='text'){
+        if((o.textContent||'brand')==='custom')
+          blocks.push(detail(`文字ロゴ（額の中央）· カスタム文字「${o.textLogoCustom}」· ${mixedFontText(o.textLogoFont)} · ${printText(o.textPrint)}`,
+            /[一-龥]/.test(o.textLogoCustom||'')?5:0));
+        else blocks.push(detail(`文字ロゴ（額の中央）· ブランド文字 · ${printText(o.textPrint)}`));
+      } else if(o.logoType==='colored') blocks.push(detail(`カラーロゴ · ${cname(o.coloredLogo)}`));
+      else if(o.logoType==='none') blocks.push(detail('ロゴなし'));
+      else if(o.logoType==='embroidery') blocks.push(detail('刺繍ロゴ · 当チームにデザインを確認、別途見積もり、自動計算に含まれません',0,true));
+      else blocks.push(detail('オリジナルロゴ · 外縫い'));
+      ['left','right'].forEach(s=>{
+        const lab=s==='left'?'左耳':'右耳';
+        if(o[s+'Eng'])blocks.push(detail(`${lab}：英語／数字「${o[s+'Eng']}」· ${engFontText(o[s+'EngFont'])} · ${printText(o[s+'Print'])}`));
+        else if(o[s+'Ch'])blocks.push(detail(`${lab}：漢字「${o[s+'Ch']}」· ${chFontText(o[s+'ChFont'])} · ${printText(o[s+'Print'])}`,5));
+        else blocks.push(detail(`${lab}：箔押しなし`));
+      });
+      blocks.push(sub('その他のカスタム'));
+      if(o.logoReplace==='yes')blocks.push(detail('ロゴ差し替え · 自社パターンに差し替え（線画画像が必要）',10));
+      else blocks.push(detail('ロゴ差し替え · ブランドロゴのまま'));
+      const norm=it=>({pos:it.pos||'leftEar',note:it.note||'',craft:it.craft||'hot',print:it.print||'gold'});
+      let sp=Array.isArray(o.smallPatterns)?o.smallPatterns.map(norm):
+        (o.smallPattern==='yes'?[norm({pos:o.smallPos,note:o.smallNote})]:[]);
+      if(sp.length)sp.forEach((it,idx)=>{
+        if(it.craft==='embroidery')blocks.push(detail(`小柄${idx+1}：刺繍（${HEAD_SMALL_POS[it.pos]||it.pos}）· 当チームにデザインを確認、+¥2,400–7,200、自動計算に含まれません`,0,true));
+        else{
+          let s=`小柄${idx+1}：箔押し（${HEAD_SMALL_POS[it.pos]||it.pos}、${printText(it.print)}）`;
+          if(it.pos==='other'&&it.note)s+=`、備考「${it.note}」`;
+          blocks.push(detail(s,5));
+        }
+      });else blocks.push(detail('小柄：未追加'));
+      blocks.push(kv('Base Price',bbMoney(d.basePrice)),kv('Color Extra Fee',bbMoney(d.colorExtra)),kv('Customization Extra Fee',bbMoney(d.customExtra)));
+      return blocks;
+    }
+
+    /* ===== 护裆块 ===== */
+    function groinBlocks(d) {
+      const o=d.opt||{};
+      const blocks=[
+        kv('身長', d.height?d.height+' cm':'未選択'),
+        kv('体重', d.weight?d.weight+' kg':'未選択'),
+        kv('ウエスト', d.waist?d.waist+' cm':'未選択'),
+        kv('Leather Type', d.leather),
+        sub('エリアカラー')
+      ];
+      for(let i=1;i<=6;i++)blocks.push(color(i,GROIN_ZONE[i],d.areaColors[i]));
+      const usedC=new Set();
+      for(let i=1;i<=6;i++){const c=d.areaColors[i];if(c&&c!==WILD_COLOR)usedC.add(c);}
+      const isW=d.leather.indexOf('Wild Buffalo Leather')!==-1;
+      const quota=isW?3:2, ov=Math.max(0,usedC.size-quota);
+      if(ov)blocks.push(detail(`超過色（無料枠${quota}、超過${ov}）`,ov*40));
+
+      blocks.push(sub('Logo & Patterns'));
+      const lt=o.logoType||'original';
+      if(lt==='text')blocks.push(detail('ロゴの種類：文字ロゴ（外縫い）'));
+      else if(lt==='colored'){
+        const usedHex=new Set(Object.values(d.areaColors).filter(Boolean));
+        blocks.push(detail(`ロゴの種類：カラーロゴ · ${cname(o.coloredLogo)}`,usedHex.has(o.coloredLogo)?0:10));
+      } else if(lt==='none')blocks.push(detail('ロゴの種類：ロゴなし'));
+      else if(lt==='embroidery')blocks.push(detail('ロゴの種類：刺繍ロゴ · 当チームにデザインを確認、別途見積もり、自動計算に含まれません',0,true));
+      else blocks.push(detail('ロゴの種類：オリジナルロゴ（外縫い）'));
+      if(lt==='original'||lt==='colored'){
+        if(o.logoReplace==='yes')blocks.push(detail('パターンの元：自社パターンに差し替え（線画画像が必要）',10));
+        else blocks.push(detail('パターンの元：ブランドロゴのまま'));
+      }
+      const gp=o.groinPatterns||{};
+      [['frontLeft','前面 左'],['frontRight','前面 右']].forEach(([key,nm])=>{
+        const it=gp[key];
+        if(!it||!it.craft||it.craft==='none')blocks.push(detail(nm+'：未追加'));
+        else if(it.craft==='hot')blocks.push(detail(nm+`：箔押し · ${printText(it.print)}`,5));
+        else blocks.push(detail(nm+'：刺繍 · 当チームにデザインを確認、+¥2,400–7,200、自動計算に含まれません',0,true));
+      });
+      blocks.push(kv('Base Price',bbMoney(d.basePrice)),kv('Color Extra Fee',bbMoney(d.colorExtra)),kv('Customization Extra Fee',bbMoney(d.customExtra)));
+      return blocks;
     }
 
     /* ===== 主渲染循环 ===== */
-    if (suit) {
-    const wrap = document.getElementById('itemsWrap');
-    const allNotices = [];
-    const allText = [];
-    let grand = 0;
-    suit.items.forEach((it, i) => {
-      const d = readItem(i);
-      let r;
-      if (d.type === 'glove') r = buildGlove(d);
-      else if (d.type === 'groin') r = buildGroin(d);
-      else r = buildHead(d);
-      grand += r.total;
-      allNotices.push(...r.notices);
+    const wrap=document.getElementById('itemsWrap');
+    const allNotices=[], allText=[];
+    let grand=0;
+    suit.items.forEach((it,i)=>{
+      const d=readItem(i);
+      const blocks=d.type==='glove'?gloveBlocks(d):d.type==='groin'?groinBlocks(d):headBlocks(d);
+      const r=renderBlocks(blocks);
+      const total=d.basePrice+d.colorExtra+d.customExtra;
+      grand+=total;
+      if(r.feeSum!==d.colorExtra+d.customExtra)
+        console.error('Item '+(i+1)+' reconcile failed: item fees',r.feeSum,'expected',d.colorExtra+d.customExtra);
+      if(total!==d.basePrice+d.colorExtra+d.customExtra)console.error('Total reconcile failed');
 
-      const card = document.createElement('div');
-      card.className = 'item-card';
-      card.innerHTML =
-        `<div class="item-head"><span class="t">Item ${i+1} · ${TYPE_LABEL[d.type]}</span><span class="sub">${d.leather}</span></div>` +
-        `<div class="item-body">${r.html}</div>` +
-        `<div class="item-subtotal"><span>Piece subtotal</span><b>${bbMoney(r.total)}</b></div>` +
-        `<div class="edit-link"><button class="edit-btn" type="button" data-edit="${i}">Back to Edit This Piece</button></div>`;
+      // collect notices (quote/embroidery + rare leather)
+      blocks.forEach(x=>{ if(x.b==='detail'&&x.quote)allNotices.push(x.t); });
+      if(/Shark|Crocodile|Ostrich|Lizard/.test(d.leather))allNotices.push(`「${d.leather}」の最終仕様と価格は当チームの確認により確定します`);
+
+      const card=document.createElement('div');
+      card.className='item-card';
+      card.innerHTML=
+        `<div class="item-head"><span class="t">アイテム${i+1} · ${TYPE_LABEL[d.type]}</span><span class="sub">${d.leather}</span></div>`+
+        `<div class="item-body">${r.html}</div>`+
+        `<div class="item-subtotal"><span>アイテム小計</span><b>${bbMoney(total)}</b></div>`+
+        `<div class="edit-link"><button class="edit-btn" type="button" data-edit="${i}">このアイテムを修正</button></div>`;
       wrap.appendChild(card);
-
-      allText.push('【 Item ' + (i+1) + ' · ' + TYPE_LABEL[d.type] + ' 】');
-      allText.push(r.text);
-      allText.push('');
+      allText.push('[Item '+(i+1)+' · '+TYPE_LABEL[d.type]+']');
+      allText.push(r.text); allText.push('');
     });
 
-    document.getElementById('grandTotal').textContent = bbMoney(grand);
-    document.getElementById('pageSub').textContent = suit.items.length + ' piece(s), bundle automatic total ' + bbMoney(grand);
+    document.getElementById('grandTotal').textContent=bbMoney(grand);
+    document.getElementById('pageSub').textContent=suit.items.length+'点、自動計算合計 '+bbMoney(grand);
 
-    const noticeBox = document.getElementById('noticeBox');
-    if (allNotices.length) {
-      noticeBox.innerHTML = '<div class="sub-title" style="margin-top:0;">Separate quote / confirmation required</div>' +
-        allNotices.map(n => `<div class="detail">· ${n}</div>`).join('');
-    } else {
-      noticeBox.style.display = 'none';
-    }
+    const noticeBox=document.getElementById('noticeBox');
+    if(allNotices.length){
+      noticeBox.innerHTML='<div class="sub-title" style="margin-top:0;">別途見積もり / 要確認アイテム</div>'+
+        allNotices.map(n=>`<div class="detail">· ${n}</div>`).join('');
+    } else noticeBox.style.display='none';
 
-    /* ===== Back to Edit ===== */
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const i = parseInt(btn.dataset.edit, 10);
-        suit.current = i;
-        localStorage.setItem('bb_suit', JSON.stringify(suit));
-        window.location.href = 'pages/' + TYPE_RESULT[suit.items[i].type];
+    document.querySelectorAll('.edit-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const i=parseInt(btn.dataset.edit,10);
+        suit.current=i;
+        localStorage.setItem('bb_suit',JSON.stringify(suit));
+        window.location.href='pages/'+TYPE_RESULT[suit.items[i].type];
       });
     });
 
-    /* ===== Copy All ===== */
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); alert('プラン全体をコピーしました。そのまま当チームにお送りください。'); }
-      catch (e) { alert('コピーに失敗しました。手動でコピーしてください。'); }
+    function fallbackCopy(text){
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');alert('プランをすべてコピーしました。そのまま当チームにお送りください。');}
+      catch(e){alert('コピーに失敗しました。手動でコピーしてください。');}
       document.body.removeChild(ta);
     }
-    document.getElementById('copyAllBtn').onclick = () => {
-      const out = [];
-      out.push('BUFFALO BOXING · Darwin Series Bundle Custom Plan (' + suit.items.length + ' pieces)');
+    document.getElementById('copyAllBtn').onclick=()=>{
+      const out=[];
+      out.push('BUFFALO BOXING · Darwinシリーズ バンドルカスタムプラン（'+suit.items.length+'点）');
       out.push('════════════════════');
       out.push(allText.join('\n'));
       out.push('════════════════════');
-      out.push('Bundle automatic total (excluding embroidery, exotic leather extensions and other separate quotes): ' + bbMoney(grand));
-      if (allNotices.length) {
-        out.push('Requires confirmation / separate quote:');
-        allNotices.forEach(n => out.push('· ' + n));
+      out.push('自動計算合計（刺繍や希少革の追加など別途見積もりを除く）：'+bbMoney(grand));
+      if(allNotices.length){
+        out.push('要確認 / 別途見積もりアイテム：');
+        allNotices.forEach(n=>out.push('· '+n));
       }
-      const text = out.join('\n');
-      if (navigator.clipboard && window.isSecureContext) {
+      const text=out.join('\n');
+      if(navigator.clipboard&&window.isSecureContext){
         navigator.clipboard.writeText(text).then(
-          () => alert('プラン全体をコピーしました。そのまま当チームにお送りください。'),
-          () => fallbackCopy(text)
-        );
-      } else {
-        fallbackCopy(text);
-      }
+          ()=>alert('プランをすべてコピーしました。そのまま当チームにお送りください。'),
+          ()=>fallbackCopy(text));
+      } else fallbackCopy(text);
     };
 
-    /* ===== Reselect ===== */
-    document.getElementById('restartBtn').onclick = () => {
-      window.location.href = 'index.html';
-    };
-    }
+    document.getElementById('restartBtn').onclick=()=>{ window.location.href='index.html'; };
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4. 文字入れとパターン | BUFFALO BOXING</title>
+<title>4. カスタム文字入れとパターン | BUFFALO BOXING</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -82,6 +82,12 @@
     .gn-link.gn-bundle { border-color:#1a1a1a; color:#1a1a1a; display:none; }
     .gn-link.gn-bundle:hover { background:#1a1a1a; color:#fff; }
 </style>
+<style>
+  /* === BB brand footer === */
+  .bb-brand-footer{text-align:center;margin-top:22px;padding-top:16px;border-top:1px solid #1a1a1a;}
+  .bb-brand-footer .bb-slogan{font-size:10px;letter-spacing:4px;color:#666;text-transform:uppercase;}
+  .bb-brand-footer .bb-sub{font-size:8px;letter-spacing:2px;color:#bbb;margin-top:6px;text-transform:uppercase;}
+</style>
 </head>
 <body>
   <div class="page-frame">
@@ -91,93 +97,35 @@
     </div>
 
     <div class="step-nav" id="stepNav"><button type="button" class="step-nav-item" data-href="g1.size.html"><span class="sn-num">1</span>サイズ</button><button type="button" class="step-nav-item" data-href="g2.leather.html"><span class="sn-num">2</span>革</button><button type="button" class="step-nav-item" data-href="g3.color.html"><span class="sn-num">3</span>カラー</button><button type="button" class="step-nav-item current" data-href="g4.customize.html"><span class="sn-num">4</span>文字入れ</button><button type="button" class="step-nav-item" data-href="g5.result.html"><span class="sn-num">5</span>結果</button></div>
-<div class="page-title">文字入れとパターン / カスタム</div>
+<div class="page-title">文字入れとパターン</div>
     <div class="current-price">現在価格 <span id="currentPrice">¥0</span></div>
 
-    <!-- 01 Logo（先Style，后Craft/替换） -->
+    <!-- 01 Logo（双手相同/不同；颜色工艺与图案替换相互独立） -->
     <div class="section">
-      <div class="section-title">01 / ロゴ</div>
-<button class="mem-logo-btn" id="memLogoBtn" type="button">前の1点と同じロゴ · ワンタップで適用</button>
+      <div class="section-title">01 / Logo</div>
+      <button class="mem-logo-btn" id="memLogoBtn" type="button">前の1点と同じロゴ · ワンタップで適用</button>
 
-      <span class="option-label">ロゴの種類</span>
-      <div class="radio-group" id="logoTypeGroup">
-        <label class="radio-item"><input type="radio" name="logoType" value="original" checked> オリジナルロゴ</label>
-        <label class="radio-item"><input type="radio" name="logoType" value="text"> 文字ロゴ（箔押し）</label>
-        <label class="radio-item"><input type="radio" name="logoType" value="colored"> カラーロゴ（カラー）</label>
-        <label class="radio-item"><input type="radio" name="logoType" value="none"> ロゴなし</label>
-        <label class="radio-item"><input type="radio" name="logoType" value="embroidery"> 刺繍ロゴ（別途見積もり）</label>
+      <span class="option-label">ロゴの設定方法</span>
+      <div class="radio-group" id="logoModeGroup">
+        <label class="radio-item"><input type="radio" name="logoMode" value="same" checked> 両手同じ（左右一致）</label>
+        <label class="radio-item"><input type="radio" name="logoMode" value="diff"> 両手別々（左右それぞれ設定）</label>
       </div>
-      <div class="note" id="logoPosNote">ロゴは既定で手首前面（エリア2）に配置されます。</div>
-      <div class="warning" id="rareLogoWarning">既定価格では、希少革はエリア2（手首前面）、5（親指外側の下部）、7（手のひら側の帯）のみ選べ、文字ロゴの箔押しのみ対応します。</div>
-      <div class="warning" id="embroideryLogoNote">刺繍ロゴは図柄の複雑さに応じた別途見積もりです。当チームまでお問い合わせください。自動計算の合計には含まれません。</div>
-
-      <!-- Text Logo 子选项（Hand FrontHot Stamping） -->
-      <div class="sub-box" id="textLogoBox">
-        <span class="option-label">箔押し内容</span>
-        <div class="radio-group">
-          <label class="radio-item"><input type="radio" name="textContent" value="brand" checked> ブランド文字</label>
-          <label class="radio-item"><input type="radio" name="textContent" value="custom"> カスタム文字</label>
-        </div>
-
-        <div class="sub-box" id="textCustomBox" style="background:#fff;">
-          <span class="option-label">カスタム文字（英字・数字は無料、漢字は銅型が必要 +¥800）</span>
-          <input type="text" id="textLogoCustom" placeholder="25文字まで。英字・数字・漢字に対応" maxlength="25">
-<div class="mem-text-cap" id="textLogoCustomMemCap" style="display:none;">最近の入力 · タップで入力</div><div class="mem-text-row" id="textLogoCustomMemBox"></div>
-          <span class="option-label">フォント</span>
-          <div class="radio-group">
-            <label class="radio-item"><input type="radio" name="textLogoFont" value="normal" checked> 標準／セリフ</label>
-            <label class="radio-item"><input type="radio" name="textLogoFont" value="cursive"> 筆記体／手書き</label>
-          </div>
-        </div>
-
-        <span class="option-label">箔押しカラー</span>
-        <div class="radio-group">
-          <label class="radio-item"><input type="radio" name="textPrint" value="gold" checked> 金箔</label>
-          <label class="radio-item"><input type="radio" name="textPrint" value="silver"> 銀箔</label>
-          <label class="radio-item" id="textOriginalItem"><input type="radio" name="textPrint" value="original"> オリジナル（ワイルドバッファロー革専用）</label>
-        </div>
-        <div class="note">文字ロゴは手首前面に箔押しされ、箔押しのみ対応します。</div>
-      </div>
-
-      <!-- Colored Logo 子选项 -->
-      <div class="sub-box" id="coloredLogoBox">
-        <span class="option-label">ロゴの色を選択</span>
-        <select id="coloredLogoSelect"></select>
-        <div class="note" id="coloredLogoNote"></div>
-      </div>
-
-      <!-- Stitching Craft（Boxing Gloves特色：Outer Stitch/Inner Stitch） -->
-      <div class="sub-box" id="stitchBox">
-        <span class="option-label">縫い仕様</span>
-        <div class="radio-group">
-          <label class="radio-item"><input type="radio" name="logoStitch" value="outer" checked> 外縫い</label>
-          <label class="radio-item"><input type="radio" name="logoStitch" value="inner"> 内縫い</label>
-        </div>
-      </div>
-
-      <!-- 图案替换（Outer Stitch类） -->
-      <div class="sub-box" id="replaceBox">
-        <span class="option-label">パターンの元</span>
-        <div class="radio-group">
-          <label class="radio-item"><input type="radio" name="logoReplace" value="no" checked> ブランドロゴのまま</label>
-          <label class="radio-item"><input type="radio" name="logoReplace" value="yes"> 自社パターンに差し替え <span class="price-tag">+¥1,600</span></label>
-        </div>
-        <div class="note">差し替えには線画画像が必要です。金箔・銀箔・カラー箔押しはワイルドバッファロー革のみ対応します。</div>
-      </div>
+      <div class="note">各手で色・縫い方を個別に選び、自社パターンへの差し替えを選べます。色・工法とパターン差し替えは独立しています。</div>
+      <div id="logoBlocks"></div>
     </div>
 
-    <!-- 02 左手Inner Wrist Lettering -->
+    <!-- 02 左手手腕内侧印字 -->
     <div class="section">
       <div class="section-title">02 / 左内側手首の文字入れ</div>
       <span class="option-label">英語／数字（無料、25文字まで）</span>
       <input type="text" id="leftEng" placeholder="英字・数字・スペースと , & . -" maxlength="25">
-      <div class="note">英語は半角英字・数字・スペースと , & . - の記号のみ入力できます。それ以外の文字は入力できません。</div>
+      <div class="note">英語は半角英字・数字・スペースと , & . - のみ入力できます。それ以外は入力できません。</div>
 <div class="mem-text-cap" id="leftEngMemCap" style="display:none;">最近の入力 · タップで入力</div><div class="mem-text-row" id="leftEngMemBox"></div>
       <div class="radio-group">
         <label class="radio-item"><input type="radio" name="leftEngFont" value="normal" checked> 標準</label>
         <label class="radio-item"><input type="radio" name="leftEngFont" value="cursive"> 筆記体</label>
       </div>
-      <span class="option-label">漢字（銅型、+¥800、10文字まで）</span>
+      <span class="option-label">漢字（銅型 ¥800、10文字まで）</span>
       <input type="text" id="leftCh" placeholder="漢字・スペース・句読点" maxlength="10">
 <div class="mem-text-cap" id="leftChMemCap" style="display:none;">最近の入力 · タップで入力</div><div class="mem-text-row" id="leftChMemBox"></div>
       <div class="radio-group">
@@ -193,18 +141,18 @@
       <div class="warning" id="leftWarn">英語・数字と漢字はどちらか一方のみ選択できます</div>
     </div>
 
-    <!-- 03 右手Inner Wrist Lettering -->
+    <!-- 03 右手手腕内侧印字 -->
     <div class="section">
       <div class="section-title">03 / 右内側手首の文字入れ</div>
-      <span class="option-label">英語／数字（無料、25文字まで）</span>
+      <span class="option-label">English / Numbers (free, up to 25 characters)</span>
       <input type="text" id="rightEng" placeholder="英字・数字・スペースと , & . -" maxlength="25">
-      <div class="note">英語は半角英字・数字・スペースと , & . - の記号のみ入力できます。それ以外の文字は入力できません。</div>
+      <div class="note">英語は半角英字・数字・スペースと , & . - のみ入力できます。それ以外は入力できません。</div>
 <div class="mem-text-cap" id="rightEngMemCap" style="display:none;">最近の入力 · タップで入力</div><div class="mem-text-row" id="rightEngMemBox"></div>
       <div class="radio-group">
         <label class="radio-item"><input type="radio" name="rightEngFont" value="normal" checked> 標準</label>
         <label class="radio-item"><input type="radio" name="rightEngFont" value="cursive"> 筆記体</label>
       </div>
-      <span class="option-label">漢字（銅型、+¥800、10文字まで）</span>
+      <span class="option-label">漢字（銅型 ¥800、10文字まで）</span>
       <input type="text" id="rightCh" placeholder="漢字・スペース・句読点" maxlength="10">
 <div class="mem-text-cap" id="rightChMemCap" style="display:none;">最近の入力 · タップで入力</div><div class="mem-text-row" id="rightChMemBox"></div>
       <div class="radio-group">
@@ -220,23 +168,23 @@
       <div class="warning" id="rightWarn">英語・数字と漢字はどちらか一方のみ選択できます</div>
     </div>
 
-    <!-- 04 Small Patterns（可叠加多个） -->
+    <!-- 04 小图案（可叠加多个） -->
     <div class="section">
-      <div class="section-title">04 / 小柄</div>
-      <div class="note" style="margin:0 0 14px;">小柄は線画画像が必要で、複数の位置に重ねて配置できます。箔押しは1点 +¥800（金箔・銀箔・オリジナルはワイルドバッファロー革専用）。刺繍は1点 +¥2,400–7,200、複雑さに応じて当チームまでお問い合わせください。</div>
+      <div class="section-title">04 / Small Patterns</div>
+      <div class="note" style="margin:0 0 14px;">小柄は線画画像が必要で、複数の位置に重ねて配置できます。箔押しは1点¥800（金箔・銀箔・オリジナルはワイルドバッファロー革専用）。刺繍は1点¥2,400–7,200、複雑さに応じ当チームまでお問い合わせください。</div>
       <div id="smallList"></div>
       <div class="empty-small" id="smallEmpty">小柄はまだ追加されていません</div>
       <button class="add-small-btn" id="addSmallBtn" type="button">＋ 小柄を追加</button>
     </div>
 
-    <!-- 05 Hand Back Embroidery（单独报价） -->
+    <!-- 05 手背刺绣（单独报价） -->
     <div class="section">
-      <div class="section-title">05 / 手の甲側の刺繍</div>
+      <div class="section-title">05 / Hand Back Embroidery</div>
       <div class="radio-group">
-        <label class="radio-item"><input type="radio" name="handEmbroidery" value="no" checked> 未追加</label>
-        <label class="radio-item"><input type="radio" name="handEmbroidery" value="yes"> 手の甲側の刺繍を追加（別途見積もり）</label>
+        <label class="radio-item"><input type="radio" name="handEmbroidery" value="no" checked> 追加しない</label>
+        <label class="radio-item"><input type="radio" name="handEmbroidery" value="yes"> 手の甲の刺繍を追加（別途見積もり）</label>
       </div>
-      <div class="note">図柄が必要です。複雑さに応じて1点 +¥2,400–7,200、お見積もりは当チームまで。自動計算の合計には含まれません。</div>
+      <div class="note">図柄をご用意ください。複雑さに応じ1点¥2,400–7,200、お見積もりは当チームまで。自動計算に含まれません。</div>
     </div>
 
     <div class="btn-group">
@@ -244,9 +192,14 @@
       <button class="next-btn" id="nextBtn" type="button">次へ · プランを見る</button>
     </div>
   <div class="global-nav">
-      <a class="gn-link" href="../index.html">カスタマイザーのホームに戻る · 数量の追加・変更</a>
+      <a class="gn-link" href="../index.html">カスタマイザーのホームに戻る · 追加・数量変更</a>
       <a class="gn-link gn-bundle" id="gnBundle" href="../bundle.html">バンドル一覧に戻る</a>
     </div>
+<div class="bb-brand-footer">
+      <div class="bb-slogan">CRAFT IS HUMAN</div>
+      <div class="bb-sub">BUFFALO BOXING</div>
+    </div>
+
     </div>
 
   <script>
@@ -283,18 +236,19 @@
     try { areaColors = JSON.parse(LS.get('areaColors')) || {}; } catch (e) {}
     const usedHex = new Set(Object.values(areaColors).filter(Boolean));
 
-    /* ============ IME 安全的输入校验 ============ */
+    /* ============ IME 安全的输入校验（仅限制语言，不限制空格与标点） ============ */
     function sanitizeByKind(el, kind) {
       let v = el.value;
       if (kind === 'eng') {
-        // English box: letters, digits, space and , & . - only
+        // 英文框：仅允许英文字母、数字、空格，以及 , & . - 四个符号
         v = v.replace(/[^A-Za-z0-9 ,&.\-]/g, '');
         if (v.length > 25) v = v.slice(0, 25);
       } else if (kind === 'ch') {
-        // Chinese box: Chinese characters + space + punctuation; strips half/full-width letters and digits
+        // 中文框：汉字 + 空格 + 中英文标点；删除半角/全角英文字母与数字
         v = v.replace(/[A-Za-z0-9\uFF21-\uFF3A\uFF41-\uFF5A\uFF10-\uFF19]/g, '');
         if (v.length > 10) v = v.slice(0, 10);
       } else {
+        // 混合框：英文数字 + 汉字 + 空格 + 中英文标点
         v = v.replace(/[^\x20-\x7E一-龥\u3000-\u303F\uFF01-\uFF5E]/g, '');
         if (v.length > 25) v = v.slice(0, 25);
       }
@@ -319,17 +273,24 @@
     const rightEng = document.getElementById('rightEng');
     const rightCh = document.getElementById('rightCh');
 
-    /* ============ 同手英文/Chinese Characters互斥 ============ */
+    /* ============ 同手英文/汉字互斥 ============ */
     const leftWarn = document.getElementById('leftWarn');
     const rightWarn = document.getElementById('rightWarn');
     function onHandInput(changed) {
       if (changed === leftEng || changed === leftCh) {
-        if (changed === leftEng && leftEng.value) leftCh.value = '';
-        if (changed === leftCh && leftCh.value) leftEng.value = '';
+        // 双向互斥：哪个框有有效内容，就清空同手另一个框
+        if (changed === leftEng) {
+          if (leftEng.value) leftCh.value = '';
+        } else {
+          if (leftCh.value) leftEng.value = '';
+        }
         leftWarn.style.display = (leftEng.value && leftCh.value) ? 'block' : 'none';
       } else {
-        if (changed === rightEng && rightEng.value) rightCh.value = '';
-        if (changed === rightCh && rightCh.value) rightEng.value = '';
+        if (changed === rightEng) {
+          if (rightEng.value) rightCh.value = '';
+        } else {
+          if (rightCh.value) rightEng.value = '';
+        }
         rightWarn.style.display = (rightEng.value && rightCh.value) ? 'block' : 'none';
       }
       calc();
@@ -339,71 +300,157 @@
     bindIME(rightEng, 'eng', onHandInput);
     bindIME(rightCh, 'ch', onHandInput);
 
-    /* ============ Logo Style切换 ============ */
-    const textBox = document.getElementById('textLogoBox');
-    const coloredBox = document.getElementById('coloredLogoBox');
-    const stitchBox = document.getElementById('stitchBox');
-    const replaceBox = document.getElementById('replaceBox');
-    const embroideryLogoNote = document.getElementById('embroideryLogoNote');
+    /* ============ Logo（每只手独立：颜色/工艺 与 图案替换 两个维度） ============ */
+    function defaultLogoCfg() {
+      return { logoType: 'original', textContent: 'brand', textLogoCustom: '', textLogoFont: 'normal',
+        textPrint: 'gold', coloredLogo: COLORS[0][0], logoStitch: 'outer', logoReplace: 'no', logoPattern: '1' };
+    }
+    let logoMode = 'same';
+    let logoL = defaultLogoCfg();
+    let logoR = defaultLogoCfg();
+    const logoBlocksEl = document.getElementById('logoBlocks');
 
-    // 非Wild Buffalo Leather：隐藏所有Original选项
-    if (!isWild) {
-      document.getElementById('textOriginalItem').style.display = 'none';
-      document.getElementById('leftOriginalItem').style.display = 'none';
-      document.getElementById('rightOriginalItem').style.display = 'none';
+    function colorOptionsHtml(cfg) {
+      return COLORS.map(([hex, nm]) => {
+        const sel = cfg.coloredLogo === hex ? 'selected' : '';
+        return `<option value="${hex}" ${sel}>${nm} · ${usedHex.has(hex) ? 'グローブで使用中（無料）' : '新色（+¥1,600）'}</option>`;
+      }).join('');
     }
 
-    // 稀有皮：锁定Text Logo（Style），但Text内容保留 品牌/自定义/Small Patterns
-    if (isRare) {
-      document.querySelectorAll('input[name="logoType"]').forEach(r => {
-        if (r.value !== 'text') { r.disabled = true; r.closest('.radio-item').style.opacity = '.4'; }
-      });
-      document.querySelector('input[name="logoType"][value="text"]').checked = true;
-      document.getElementById('rareLogoWarning').style.display = 'block';
+    function logoBlockHtml(key, label, cfg) {
+      const v = cfg.logoType;
+      const dis = f => (isRare && f !== 'text') ? 'disabled' : '';
+      const wrap = f => (isRare && f !== 'text') ? 'style="opacity:.4;"' : '';
+      const typeRadio = (f, t) =>
+        `<label class="radio-item" ${wrap(f)}><input type="radio" data-key="${key}" data-field="logoType" value="${f}" ${v === f ? 'checked' : ''} ${dis(f)}> ${t}</label>`;
+      const subBox = (id, show) => `<div class="sub-box ${show ? 'show' : ''}" id="${id}">`;
+      let h = `<div class="logo-block" style="border:1px solid #d9d9d9;border-radius:2px;padding:16px 18px;margin-bottom:14px;background:#fafafa;">
+        <div class="small-item-title" style="margin-bottom:12px;">${label}</div>
+        <span class="option-label">ロゴの種類</span>
+        <div class="radio-group">
+          ${typeRadio('original', 'オリジナルロゴ')}
+          ${typeRadio('text', '文字ロゴ（箔押し）')}
+          ${typeRadio('colored', 'カラーロゴ（色を選択）')}
+          ${typeRadio('none', 'ロゴなし')}
+          ${typeRadio('embroidery', '刺繍ロゴ（別途見積もり）')}
+        </div>
+        ${v === 'embroidery' ? '<div class="warning" style="display:block;">刺繍は当チームにデザインを確認、複雑さに応じ別途見積もり、自動計算に含まれません。</div>' : ''}
+        ${isRare ? '<div class="warning" style="display:block;">希少革の既定価格は文字ロゴの箔押しのみ対応します。</div>' : ''}`;
+
+      h += subBox(key + '_textBox', v === 'text');
+      h += `<span class="option-label">箔押し内容</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="textContent" value="brand" ${cfg.textContent === 'brand' ? 'checked' : ''}> ブランド文字</label>
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="textContent" value="custom" ${cfg.textContent === 'custom' ? 'checked' : ''}> カスタム文字</label>
+        </div>
+        <div class="sub-box ${cfg.textContent === 'custom' ? 'show' : ''}" style="background:#fff;">
+          <span class="option-label">カスタム文字（英字・数字は無料、漢字は¥800の銅型が必要）</span>
+          <input type="text" data-key="${key}" data-field="textLogoCustom" maxlength="25" value="${(cfg.textLogoCustom || '').replace(/"/g, '&quot;')}" placeholder="25文字まで。英字・数字・漢字に対応">
+          <span class="option-label">フォント</span>
+          <div class="radio-group">
+            <label class="radio-item"><input type="radio" data-key="${key}" data-field="textLogoFont" value="normal" ${cfg.textLogoFont === 'normal' ? 'checked' : ''}> 標準／セリフ</label>
+            <label class="radio-item"><input type="radio" data-key="${key}" data-field="textLogoFont" value="cursive" ${cfg.textLogoFont === 'cursive' ? 'checked' : ''}> 筆記体／手書き</label>
+          </div>
+        </div>
+        <span class="option-label">箔押しカラー</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="textPrint" value="gold" ${cfg.textPrint === 'gold' ? 'checked' : ''}> 金箔</label>
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="textPrint" value="silver" ${cfg.textPrint === 'silver' ? 'checked' : ''}> 銀箔</label>
+          ${isWild ? `<label class="radio-item"><input type="radio" data-key="${key}" data-field="textPrint" value="original" ${cfg.textPrint === 'original' ? 'checked' : ''}> オリジナル（ワイルドバッファロー革専用）</label>` : ''}
+        </div>
+        <div class="note">文字ロゴは手首前面に箔押しされ、箔押しのみ対応します。</div>
+      </div>`;
+
+      h += subBox(key + '_coloredBox', v === 'colored');
+      h += `<span class="option-label">ロゴの色を選択</span>
+        <select data-key="${key}" data-field="coloredLogo">${colorOptionsHtml(cfg)}</select>
+        <div class="note">${usedHex.has(cfg.coloredLogo) ? 'この色はグローブで使用済みのため追加料金なし。' : 'この色は未使用のためロゴに+¥1,600。'}</div>
+      </div>`;
+
+      const showSR = v === 'original' || v === 'colored';
+      h += subBox(key + '_stitchBox', showSR);
+      h += `<span class="option-label">縫い仕様</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="logoStitch" value="outer" ${cfg.logoStitch === 'outer' ? 'checked' : ''}> 外縫い</label>
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="logoStitch" value="inner" ${cfg.logoStitch === 'inner' ? 'checked' : ''}> 内縫い</label>
+        </div>
+      </div>`;
+      h += subBox(key + '_replaceBox', showSR);
+      h += `<span class="option-label">パターンの元</span>
+        <div class="radio-group">
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="logoReplace" value="no" ${cfg.logoReplace === 'no' ? 'checked' : ''}> ブランドロゴのまま</label>
+          <label class="radio-item"><input type="radio" data-key="${key}" data-field="logoReplace" value="yes" ${cfg.logoReplace === 'yes' ? 'checked' : ''}> 自社パターンに差し替え <span class="price-tag">+¥1,600</span></label>
+        </div>`;
+      if (cfg.logoReplace === 'yes') {
+        h += `<div class="sub-box show" style="background:#fff;">
+          <span class="option-label">使用する自社パターン</span>`;
+        if (logoMode === 'same') {
+          cfg.logoPattern = '1';
+          h += `<div class="note">自社パターン1（両手で同じパターンを共用、銅型費¥1,600）</div>`;
+        } else {
+          h += `<select data-key="${key}" data-field="logoPattern">
+            <option value="1" ${cfg.logoPattern !== '2' ? 'selected' : ''}>自社パターン1</option>
+            <option value="2" ${cfg.logoPattern === '2' ? 'selected' : ''}>自社パターン2（別の異なるパターン）</option>
+          </select>
+          <div class="note">両手が同じ番号＝1つのパターンを共用し¥1,600を1回のみ、異なる番号＝2つの異なるパターンで¥3,200。</div>`;
+        }
+        h += `</div>`;
+      }
+      h += `<div class="note">差し替えには線画画像が必要。色・縫い方と差し替えは独立し、同時に選べます。</div>
+      </div>`;
+
+      h += '</div>';
+      return h;
     }
 
-    function onLogoTypeChange() {
-      const v = document.querySelector('input[name="logoType"]:checked').value;
-      textBox.classList.toggle('show', v === 'text');
-      coloredBox.classList.toggle('show', v === 'colored');
-      stitchBox.classList.toggle('show', v === 'original' || v === 'colored');
-      replaceBox.classList.toggle('show', v === 'original' || v === 'colored');
-      embroideryLogoNote.style.display = v === 'embroidery' ? 'block' : 'none';
+    function renderLogoBlocks() {
+      const blocks = logoMode === 'same'
+        ? [['S', '両手ロゴ（左右一致）', logoL]]
+        : [['L', '左手ロゴ', logoL], ['R', '右手ロゴ', logoR]];
+      logoBlocksEl.innerHTML = blocks.map(b => logoBlockHtml(b[0], b[1], b[2])).join('');
+    }
+    function cfgByKey(key) { return key === 'R' ? logoR : logoL; }
+
+    logoBlocksEl.addEventListener('change', e => {
+      const el = e.target;
+      const key = el.dataset.key, field = el.dataset.field;
+      if (!key || !field) return;
+      cfgByKey(key)[field] = el.value;
+      if (logoMode === 'same') logoR = JSON.parse(JSON.stringify(logoL));
+      renderLogoBlocks();
       calc();
-    }
-    document.getElementById('logoTypeGroup').addEventListener('change', onLogoTypeChange);
-
-    /* ============ Text Logo Hot Stamping Content切换 ============ */
-    const textCustomBox = document.getElementById('textCustomBox');
-    const textLogoCustom = document.getElementById('textLogoCustom');
-    document.querySelectorAll('input[name="textContent"]').forEach(r => {
-      r.addEventListener('change', () => {
-        const tc = document.querySelector('input[name="textContent"]:checked').value;
-        textCustomBox.classList.toggle('show', tc === 'custom');
-        calc();
-      });
     });
-    bindIME(textLogoCustom, 'mixed', () => { calc(); });
-
-    /* ============ Colored Logo 选色 ============ */
-    const coloredSelect = document.getElementById('coloredLogoSelect');
-    const coloredNote = document.getElementById('coloredLogoNote');
-    COLORS.forEach(([hex, nm]) => {
-      const inUse = usedHex.has(hex);
-      const o = document.createElement('option');
-      o.value = hex;
-      o.textContent = `${nm} · ${inUse ? 'Already used on the glove (free)' : 'New color (+¥1,600)'}`;
-      coloredSelect.appendChild(o);
-    });
-    function refreshColoredNote() {
-      const hex = coloredSelect.value;
-      coloredNote.textContent = usedHex.has(hex)
-        ? 'This color is already used on the glove, so there is no extra charge for the logo.'
-        : 'This color is not used on the glove, so the logo adds +¥1,600.';
+    function sanitizeMixed(v) {
+      return (v || '').replace(/[^\x20-\x7E一-龥\u3000-\u303F\uFF01-\uFF5E]/g, '').slice(0, 25);
     }
-    coloredSelect.addEventListener('change', () => { refreshColoredNote(); calc(); });
+    logoBlocksEl.addEventListener('compositionstart', e => {
+      if (e.target.dataset.field === 'textLogoCustom') e.target.dataset.composing = '1';
+    });
+    logoBlocksEl.addEventListener('compositionend', e => {
+      const el = e.target;
+      if (el.dataset.field !== 'textLogoCustom') return;
+      el.dataset.composing = '';
+      el.value = sanitizeMixed(el.value);
+      cfgByKey(el.dataset.key).textLogoCustom = el.value;
+      calc();
+    });
+    logoBlocksEl.addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset.field !== 'textLogoCustom') return;
+      if (el.dataset.composing === '1') { cfgByKey(el.dataset.key).textLogoCustom = el.value; return; }
+      el.value = sanitizeMixed(el.value);
+      cfgByKey(el.dataset.key).textLogoCustom = el.value;
+      calc();
+    });
+    document.getElementById('logoModeGroup').addEventListener('change', () => {
+      logoMode = document.querySelector('input[name="logoMode"]:checked').value;
+      if (logoMode === 'same') logoR = JSON.parse(JSON.stringify(logoL));
+      renderLogoBlocks();
+      calc();
+    });
+    renderLogoBlocks();
 
-    /* ============ Small Patterns动态列表（可叠加，Boxing Gloves位置） ============ */
+    /* ============ 小图案动态列表（可叠加，拳套位置） ============ */
     const POS_OPTIONS = [
       ['wristLeftLeft','Left inner wrist · Left'],['wristLeftRight','Left inner wrist · Right'],
       ['wristRightLeft','Right inner wrist · Left'],['wristRightRight','Right inner wrist · Right']
@@ -421,7 +468,7 @@
         const opts = POS_OPTIONS.map(([val, nm]) =>
           `<option value="${val}" ${item.pos === val ? 'selected' : ''}>${nm}</option>`).join('');
         const isHot = item.craft !== 'embroidery';
-        const title = isHot ? `Small Patterns ${idx + 1} · Hot Stamping (+¥800)` : `Small Patterns ${idx + 1} · Embroidery (+¥2,400–7,200)`;
+        const title = isHot ? `小柄${idx + 1} · 箔押し（¥800）` : `小柄${idx + 1} · 刺繍（¥2,400–7,200）`;
         const printName = 'smallPrint' + idx;
         const originalRadio = isWild
           ? `<label class="radio-item"><input type="radio" name="${printName}" value="original" ${item.print === 'original' ? 'checked' : ''}> オリジナル（ワイルドバッファロー革専用）</label>`
@@ -433,17 +480,17 @@
                <label class="radio-item"><input type="radio" name="${printName}" value="silver" ${item.print === 'silver' ? 'checked' : ''}> 銀箔</label>
                ${originalRadio}
              </div>
-             <div class="note">Only simple line art images are supported.</div>`
-          : `<div class="note" style="margin-top:10px;">Embroidery is quoted based on pattern complexity, +¥2,400–7,200 per piece. Contact our team to confirm; not included in the automatic total.</div>`;
+             <div class="note">シンプルな線画画像のみ対応。</div>`
+          : `<div class="note" style="margin-top:10px;">刺繍は複雑さに応じ¥2,400–7,200で見積もり、当チームに確認、自動計算に含まれません。</div>`;
         div.innerHTML =
           `<div class="small-item-head">
              <span class="small-item-title">${title}</span>
-             <button type="button" class="small-del" data-del="${idx}">Remove</button>
+             <button type="button" class="small-del" data-del="${idx}">削除</button>
            </div>
-           <span class="option-label" style="margin-top:10px;">Craft</span>
+           <span class="option-label" style="margin-top:10px;">工法</span>
            <div class="radio-group">
-             <label class="radio-item"><input type="radio" class="small-craft" data-idx="${idx}" value="hot" ${isHot ? 'checked' : ''}> Hot Stamping</label>
-             <label class="radio-item"><input type="radio" class="small-craft" data-idx="${idx}" value="embroidery" ${!isHot ? 'checked' : ''}> Embroidery</label>
+             <label class="radio-item"><input type="radio" class="small-craft" data-idx="${idx}" value="hot" ${isHot ? 'checked' : ''}> 箔押し</label>
+             <label class="radio-item"><input type="radio" class="small-craft" data-idx="${idx}" value="embroidery" ${!isHot ? 'checked' : ''}> 刺繍</label>
            </div>
            <select class="small-pos" data-idx="${idx}">${opts}</select>
            ${craftDetail}`;
@@ -476,22 +523,33 @@
       }
     });
 
-    /* ============ Pricing ============ */
+    /* ============ 计费 ============ */
     const basePrice = parseInt(LS.get('basePrice'), 10) || 0;
     const colorExtra = parseInt(LS.get('colorExtra'), 10) || 0;
     const currentPriceEl = document.getElementById('currentPrice');
     function bbMoney(usd){ return '¥' + (usd * 160).toLocaleString('en-US'); }
 
+    function logoBaseFees(c) {
+      let f = 0;
+      if (c.logoType === 'colored' && !usedHex.has(c.coloredLogo)) f += 10;
+      if (c.logoType === 'text' && c.textContent === 'custom' && /[一-龥]/.test(c.textLogoCustom)) f += 5;
+      return f;
+    }
+    function replacePatterns() {
+      const names = new Set();
+      const hands = logoMode === 'same' ? [logoL] : [logoL, logoR];
+      hands.forEach(c => {
+        if ((c.logoType === 'original' || c.logoType === 'colored') && c.logoReplace === 'yes') {
+          names.add(c.logoPattern === '2' ? '2' : '1');
+        }
+      });
+      return names;
+    }
     function calc() {
       let customExtra = 0;
-      const logoType = document.querySelector('input[name="logoType"]:checked').value;
-      if (logoType === 'colored' && !usedHex.has(coloredSelect.value)) customExtra += 10;
-      const replaceEl = document.querySelector('input[name="logoReplace"]:checked');
-      if (replaceEl && replaceEl.value === 'yes') customExtra += 10;
-      if (logoType === 'text') {
-        const tc = document.querySelector('input[name="textContent"]:checked').value;
-        if (tc === 'custom' && /[一-龥]/.test(textLogoCustom.value)) customExtra += 5;
-      }
+      if (logoMode === 'same') customExtra += logoBaseFees(logoL);
+      else customExtra += logoBaseFees(logoL) + logoBaseFees(logoR);
+      customExtra += replacePatterns().size * 10;
       if (leftCh.value.trim()) customExtra += 5;
       if (rightCh.value.trim()) customExtra += 5;
       customExtra += smallPatterns.filter(it => it.craft !== 'embroidery').length * 5;
@@ -504,18 +562,14 @@
       r.addEventListener('change', calc);
     });
 
-    /* ============ Save ============ */
+    /* ============ 保存 ============ */
     function saveOptions() {
       const get = name => { const el = document.querySelector(`input[name="${name}"]:checked`); return el ? el.value : ''; };
+      if (logoMode === 'same') logoR = JSON.parse(JSON.stringify(logoL));
       const data = {
-        logoType: get('logoType'),
-        textContent: get('textContent'),
-        textLogoCustom: textLogoCustom.value,
-        textLogoFont: get('textLogoFont'),
-        textPrint: get('textPrint'),
-        coloredLogo: coloredSelect.value,
-        logoStitch: get('logoStitch'),
-        logoReplace: get('logoReplace'),
+        logoMode,
+        logoL: JSON.parse(JSON.stringify(logoL)),
+        logoR: JSON.parse(JSON.stringify(logoR)),
         leftEng: leftEng.value, leftEngFont: get('leftEngFont'),
         leftCh: leftCh.value, leftChFont: get('leftChFont'), leftPrint: get('leftPrint'),
         rightEng: rightEng.value, rightEngFont: get('rightEngFont'),
@@ -524,8 +578,8 @@
         smallPatterns: smallPatterns.slice()
       };
       LS.set('customOptions', JSON.stringify(data));
-      MEM_setLogo({logoType:data.logoType,textContent:data.textContent,textLogoFont:data.textLogoFont,textPrint:data.textPrint,logoStitch:data.logoStitch,logoReplace:data.logoReplace,coloredLogo:data.coloredLogo});
-      [data.textLogoCustom,data.leftEng,data.leftCh,data.rightEng,data.rightCh].forEach(function(t){ MEM_addText(t); });
+      MEM_setLogo({ logoMode: data.logoMode, logoL: data.logoL, logoR: data.logoR });
+      [data.logoL.textLogoCustom, data.leftEng, data.leftCh, data.rightEng, data.rightCh].forEach(function (t) { MEM_addText(t); });
     }
 
     function restoreOptions() {
@@ -537,14 +591,23 @@
         const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
         if (el && !el.disabled) el.checked = true;
       };
-      check('logoType', data.logoType);
-      check('textContent', data.textContent);
-      textLogoCustom.value = data.textLogoCustom || '';
-      check('textLogoFont', data.textLogoFont);
-      check('textPrint', data.textPrint);
-      if (data.coloredLogo) coloredSelect.value = data.coloredLogo;
-      check('logoStitch', data.logoStitch);
-      check('logoReplace', data.logoReplace);
+
+      if (data.logoMode) {
+        logoMode = data.logoMode;
+        if (data.logoL) logoL = Object.assign(defaultLogoCfg(), data.logoL);
+        if (data.logoR) logoR = Object.assign(defaultLogoCfg(), data.logoR);
+        [logoL, logoR].forEach(c => { if (c.logoPattern !== '2') c.logoPattern = '1'; });
+      } else if (data.logoType) {
+        // 旧版扁平结构：归并为“双手相同”
+        logoMode = 'same';
+        const c = defaultLogoCfg();
+        ['logoType', 'textContent', 'textLogoCustom', 'textLogoFont', 'textPrint', 'coloredLogo', 'logoStitch', 'logoReplace']
+          .forEach(f => { if (data[f] !== undefined) c[f] = data[f]; });
+        logoL = c; logoR = JSON.parse(JSON.stringify(c));
+      }
+      const modeRadio = document.querySelector(`input[name="logoMode"][value="${logoMode}"]`);
+      if (modeRadio) modeRadio.checked = true;
+
       leftEng.value = data.leftEng || ''; check('leftEngFont', data.leftEngFont);
       leftCh.value = data.leftCh || ''; check('leftChFont', data.leftChFont); check('leftPrint', data.leftPrint);
       rightEng.value = data.rightEng || ''; check('rightEngFont', data.rightEngFont);
@@ -559,30 +622,23 @@
         smallPatterns = data.smallPatterns.map(normalizeSmall);
       }
       renderSmallList();
-
-      const tc = document.querySelector('input[name="textContent"]:checked');
-      if (tc) textCustomBox.classList.toggle('show', tc.value === 'custom');
-
-      onLogoTypeChange();
-      refreshColoredNote();
+      renderLogoBlocks();
     }
 
-    /* ============ Navigation ============ */
+    /* ============ 导航 ============ */
     document.getElementById('prevBtn').onclick = () => {
       saveOptions();
       window.location.href = 'g3.color.html';
     };
     document.getElementById('nextBtn').onclick = () => {
       const blocked = leftWarn.style.display === 'block' || rightWarn.style.display === 'block';
-      if (blocked) { alert('画面の注意事項を解消してから次に進んでください。'); return; }
+      if (blocked) { alert('画面の案内を解決してからお進みください。'); return; }
       saveOptions();
       window.location.href = 'g5.result.html';
     };
 
     /* ============ 初始化 ============ */
     restoreOptions();
-    onLogoTypeChange();
-    refreshColoredNote();
     calc();
       window.__bbSave = saveOptions;
     document.getElementById('stepNav').addEventListener('click', function(e){
@@ -594,7 +650,7 @@
     /* ===== 全局记忆库 bb_memory（跨装备共享，不随件前缀隔离） ===== */
     function MEM_get(){ try{ return JSON.parse(localStorage.getItem('bb_memory')) || {colors:[],texts:[],logo:null}; }catch(e){ return {colors:[],texts:[],logo:null}; } }
     function MEM_save(m){ localStorage.setItem('bb_memory', JSON.stringify(m)); }
-    /* ===== 记忆库扩展：Text与 Logo 快照 ===== */
+    /* ===== 记忆库扩展：文字与 Logo 快照 ===== */
     function MEM_addText(t){
       t=(t||'').trim(); if(!t) return;
       const m=MEM_get();
@@ -605,18 +661,17 @@
     function MEM_setLogo(snap){ const m=MEM_get(); m.logo=snap; MEM_save(m); }
     function applyMemLogo(){
       const snap=MEM_get().logo;
-      if(!snap){ alert('再利用できるロゴがまだありません。先に前の1点の設定を完了してください。'); return; }
-      const setRadio=(name,val)=>{
-        if(!val) return;
-        const el=document.querySelector('input[name="'+name+'"][value="'+val+'"]');
-        if(el && !el.disabled){ el.checked=true; el.dispatchEvent(new Event('change',{bubbles:true})); }
-      };
-      ['logoType','textContent','textLogoFont','textPrint','logoStitch','logoReplace'].forEach(n=>setRadio(n,snap[n]));
-      if(snap.coloredLogo && typeof coloredSelect!=='undefined' && coloredSelect){
-        try{ coloredSelect.value=snap.coloredLogo; coloredSelect.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+      if(!snap){ alert('前のロゴ設定がまだありません。先に前のアイテムを完成させてください。'); return; }
+      if(snap.logoMode){
+        logoMode=snap.logoMode;
+        if(snap.logoL) logoL=Object.assign(defaultLogoCfg(),snap.logoL);
+        if(snap.logoR) logoR=Object.assign(defaultLogoCfg(),snap.logoR);
+        [logoL,logoR].forEach(c=>{ if(c.logoPattern!=='2') c.logoPattern='1'; });
       }
-      if(typeof onLogoTypeChange==='function') onLogoTypeChange();
-      if(typeof calc==='function') calc();
+      const mr=document.querySelector(`input[name="logoMode"][value="${logoMode}"]`);
+      if(mr) mr.checked=true;
+      renderLogoBlocks();
+      calc();
     }
     function renderMemTextChips(){
       const m=MEM_get();
