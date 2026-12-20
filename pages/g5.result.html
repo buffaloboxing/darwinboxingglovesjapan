@@ -367,6 +367,7 @@
       const lines = [];
       lines.push('BUFFALO BOXING · Darwinシリーズ ボクシンググローブ カスタムプラン');
       lines.push('────────────────────');
+      lines.push('グローブサイズ：' + (size ? size + ' oz' : '未選択'));
       plan.forEach(s => {
         lines.push(TITLE_MAP[s.id]);
         s.rows.forEach(r => {
